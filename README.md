@@ -1,19 +1,14 @@
-# SICUTI Web — Sistem Informasi Cuti Pegawai
+# SICUTI Web — Sistem Informasi Cuti Pegawai (SMP Negeri 9 Denpasar)
 
-Aplikasi web statis untuk pengelolaan administrasi cuti pegawai, pemantauan kuota cuti tahunan, dan pencetakan formulir surat izin cuti resmi tanpa memerlukan server backend (menggunakan `localStorage` browser).
+Aplikasi web statis tanpa backend untuk pengelolaan permohonan cuti pegawai, pencatatan sisa cuti tahunan (`N-2`, `N-1`, `N`), perhitungan kalender Bali otomatis, serta pencetakan **Formulir Permintaan dan Pemberian Cuti** resmi.
 
 ## Fitur Utama
-- **Dashboard Ringkasan**: Statistik pegawai, total pengajuan, status menunggu/disetujui, dan indikator sisa kuota cuti tahunan.
-- **Manajemen Pengajuan Cuti**: Perhitungan hari kerja otomatis (Senin–Jumat), validasi sisa kuota cuti tahunan, serta aksi persetujuan/penolakan.
-- **Manajemen Data Pegawai**: Tambah, edit, cari, dan hapus data pegawai beserta kuota cuti.
-- **Pratinjau & Cetak Surat Cuti**: Format surat dinas siap cetak atau simpan ke PDF melalui fitur print browser.
-- **Pengaturan Instansi**: Kustomisasi kop surat, kode klasifikasi nomor surat, dan pejabat penandatangan.
+- **Formulir Permintaan dan Pemberian Cuti Standar BKN**: Format tabel lengkap bagian I–VII beserta tanda centang (`√`), kolom tanda tangan pemohon, dan tanda tangan Kepala Sekolah (`Andromeda Ken Prabuhening, S.Pd, M.Pd`).
+- **Tanggalan Bali Otomatis (Teks Hitam)**: Menghitung otomatis hari *Saptawara, Pancawara, dan Wuku* berdasarkan tanggal surat pengajuan.
+- **Cetak PDF & Unduh Word (`.doc`)**: Mendukung cetak langsung melalui browser atau unduh sebagai dokumen Microsoft Word.
+- **Penyimpanan Lokal (`localStorage`)**: Data pegawai, riwayat pengajuan, dan pengaturan instansi tersimpan otomatis di browser.
 
-## Cara Menjalankan Lokal
-Cukup buka file `index.html` langsung di browser (Google Chrome/Edge/Firefox) atau jalankan melalui ekstensi *Live Server* di Visual Studio Code.
-
-## Deploy ke GitHub Pages
-1. Buat repository baru bernama `sicuti-web` di GitHub (`https://github.com/kadeksuwis/sicuti-web`).
-2. Unggah seluruh isi folder ini ke branch `main`.
-3. Buka **Settings > Pages**, pilih branch `main` dan folder `/ (root)`, lalu klik **Save**.
-4. Akses website di `https://kadeksuwis.github.io/sicuti-web/`.
+## Publikasi GitHub Pages
+1. Unggah isi folder `sicuti-web` ke repository `https://github.com/kadeksuwis/sicuti-web` (branch `main`).
+2. Aktifkan GitHub Pages pada **Settings > Pages > Branch: `main` / `(root)`**.
+3. Akses di `https://kadeksuwis.github.io/sicuti-web/`.

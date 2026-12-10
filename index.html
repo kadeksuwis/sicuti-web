@@ -8,22 +8,68 @@
   <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
   <style>
     body { font-family: 'Inter', sans-serif; }
-    @media print {
-      body * { visibility: hidden; }
-      #print-area, #print-area * { visibility: visible; }
-      #print-area {
-        position: absolute;
-        left: 0;
-        top: 0;
-        width: 100%;
-        padding: 0;
-        margin: 0;
-        box-shadow: none !important;
-      }
-      .no-print { display: none !important; }
-    }
     .serif-doc {
       font-family: 'Times New Roman', Times, serif;
+      color: #000000;
+    }
+    .doc-table {
+      width: 100%;
+      border-collapse: collapse;
+      margin-bottom: 10px;
+      font-size: 10.5pt;
+      color: #000000;
+    }
+    .doc-table th, .doc-table td {
+      border: 1px solid #000000;
+      padding: 4px 6px;
+      vertical-align: top;
+      color: #000000;
+    }
+    .doc-section-title {
+      font-weight: bold;
+      background-color: #f8fafc;
+    }
+    @media print {
+      @page {
+        size: A4 portrait;
+        margin: 12mm 14mm;
+      }
+      body {
+        background: #ffffff !important;
+      }
+      body * {
+        visibility: hidden;
+      }
+      #modal-surat, #modal-surat * {
+        visibility: visible;
+      }
+      #modal-surat {
+        position: absolute !important;
+        inset: 0 !important;
+        background: #ffffff !important;
+        padding: 0 !important;
+        margin: 0 !important;
+        display: block !important;
+        overflow: visible !important;
+      }
+      #modal-surat-box {
+        box-shadow: none !important;
+        max-width: 100% !important;
+        width: 100% !important;
+        margin: 0 !important;
+        border-radius: 0 !important;
+      }
+      #print-area {
+        padding: 0 !important;
+        margin: 0 !important;
+        width: 100% !important;
+      }
+      .no-print {
+        display: none !important;
+      }
+      .doc-section-title {
+        background-color: transparent !important;
+      }
     }
   </style>
 </head>
@@ -40,7 +86,7 @@
         </div>
         <div>
           <h1 class="text-xl font-bold tracking-tight">SICUTI</h1>
-          <p class="text-xs text-blue-200" id="header-instansi">Sistem Informasi Cuti Pegawai</p>
+          <p class="text-xs text-blue-200" id="header-instansi">SMP Negeri 9 Denpasar</p>
         </div>
       </div>
 
@@ -101,7 +147,7 @@
 
         <div class="bg-white rounded-xl border border-slate-200 shadow-sm overflow-hidden">
           <div class="px-6 py-4 border-b border-slate-100">
-            <h2 class="font-semibold text-slate-800">Sisa Kuota Cuti Tahunan</h2>
+            <h2 class="font-semibold text-slate-800">Sisa Kuota Cuti Tahun Berjalan (N)</h2>
           </div>
           <div id="dashboard-kuota-list" class="p-6 space-y-4"></div>
         </div>
@@ -113,7 +159,7 @@
       <div class="flex flex-col sm:flex-row justify-between items-start sm:items-center gap-4">
         <div>
           <h2 class="text-xl font-bold text-slate-800">Daftar Pengajuan Cuti</h2>
-          <p class="text-sm text-slate-500">Kelola permohonan cuti, verifikasi status, dan cetak formulir surat cuti.</p>
+          <p class="text-sm text-slate-500">Kelola permohonan cuti, verifikasi status, dan cetak Formulir Permintaan dan Pemberian Cuti.</p>
         </div>
         <button onclick="openCutiModal()" class="bg-blue-700 hover:bg-blue-800 text-white px-4 py-2.5 rounded-lg text-sm font-medium shadow-sm flex items-center gap-2 transition">
           <span>+ Ajukan Cuti Baru</span>
@@ -121,7 +167,7 @@
       </div>
 
       <div class="bg-white p-4 rounded-xl border border-slate-200 shadow-sm flex flex-col sm:flex-row gap-3">
-        <input type="text" id="filter-cuti-search" oninput="renderCutiTable()" placeholder="Cari nama pegawai atau nomor surat..." class="flex-1 px-3.5 py-2 border border-slate-300 rounded-lg text-sm focus:outline-none focus:ring-2 focus:ring-blue-500" />
+        <input type="text" id="filter-cuti-search" oninput="renderCutiTable()" placeholder="Cari nama pegawai, jenis cuti, atau alasan..." class="flex-1 px-3.5 py-2 border border-slate-300 rounded-lg text-sm focus:outline-none focus:ring-2 focus:ring-blue-500" />
         <select id="filter-cuti-status" onchange="renderCutiTable()" class="px-3.5 py-2 border border-slate-300 rounded-lg text-sm focus:outline-none focus:ring-2 focus:ring-blue-500">
           <option value="ALL">Semua Status</option>
           <option value="Menunggu">Menunggu</option>
@@ -135,11 +181,11 @@
           <table class="w-full text-sm text-left">
             <thead class="bg-slate-50 text-slate-600 font-medium border-b border-slate-200">
               <tr>
-                <th class="px-5 py-3.5">No. Surat</th>
+                <th class="px-5 py-3.5">Tanggal Pengajuan</th>
                 <th class="px-5 py-3.5">Nama / NIP</th>
                 <th class="px-5 py-3.5">Jenis Cuti</th>
                 <th class="px-5 py-3.5">Periode</th>
-                <th class="px-5 py-3.5">Hari Kerja</th>
+                <th class="px-5 py-3.5">Lama</th>
                 <th class="px-5 py-3.5">Status</th>
                 <th class="px-5 py-3.5 text-right">Aksi</th>
               </tr>
@@ -155,7 +201,7 @@
       <div class="flex flex-col sm:flex-row justify-between items-start sm:items-center gap-4">
         <div>
           <h2 class="text-xl font-bold text-slate-800">Data Pegawai</h2>
-          <p class="text-sm text-slate-500">Master data pegawai beserta alokasi kuota cuti tahunan.</p>
+          <p class="text-sm text-slate-500">Master data pegawai beserta masa kerja, nomor telepon, dan sisa cuti (N-2, N-1, N).</p>
         </div>
         <button onclick="openPegawaiModal()" class="bg-blue-700 hover:bg-blue-800 text-white px-4 py-2.5 rounded-lg text-sm font-medium shadow-sm transition">
           + Tambah Pegawai
@@ -171,11 +217,11 @@
           <table class="w-full text-sm text-left">
             <thead class="bg-slate-50 text-slate-600 font-medium border-b border-slate-200">
               <tr>
-                <th class="px-5 py-3.5">NIP</th>
                 <th class="px-5 py-3.5">Nama Lengkap</th>
-                <th class="px-5 py-3.5">Jabatan</th>
-                <th class="px-5 py-3.5">Unit Kerja</th>
-                <th class="px-5 py-3.5">Sisa Cuti Tahunan</th>
+                <th class="px-5 py-3.5">NIP</th>
+                <th class="px-5 py-3.5">Jabatan / Gol</th>
+                <th class="px-5 py-3.5">Masa Kerja</th>
+                <th class="px-5 py-3.5">Sisa Cuti (N)</th>
                 <th class="px-5 py-3.5 text-right">Aksi</th>
               </tr>
             </thead>
@@ -188,43 +234,35 @@
     <!-- TAB: PENGATURAN -->
     <section id="tab-pengaturan" class="tab-content hidden max-w-3xl space-y-6">
       <div>
-        <h2 class="text-xl font-bold text-slate-800">Pengaturan Instansi & Surat</h2>
-        <p class="text-sm text-slate-500">Konfigurasi kop surat, pejabat penandatangan, dan format penomoran otomatis.</p>
+        <h2 class="text-xl font-bold text-slate-800">Pengaturan Instansi & Pejabat Penyetuju</h2>
+        <p class="text-sm text-slate-500">Konfigurasi unit kerja tujuan surat serta identitas Kepala Sekolah / Pejabat yang menyetujui cuti.</p>
       </div>
 
       <form onsubmit="savePengaturan(event)" class="bg-white p-6 rounded-xl border border-slate-200 shadow-sm space-y-4">
         <div class="grid grid-cols-1 sm:grid-cols-2 gap-4">
           <div class="sm:col-span-2">
-            <label class="block text-sm font-medium text-slate-700 mb-1">Nama Instansi Induk (Kop Baris 1)</label>
-            <input type="text" id="set-instansi-induk" required class="w-full px-3.5 py-2 border border-slate-300 rounded-lg text-sm" />
-          </div>
-          <div class="sm:col-span-2">
-            <label class="block text-sm font-medium text-slate-700 mb-1">Nama Unit / Sekolah / Dinas (Kop Baris 2)</label>
+            <label class="block text-sm font-medium text-slate-700 mb-1">Nama Instansi / Sekolah</label>
             <input type="text" id="set-nama-instansi" required class="w-full px-3.5 py-2 border border-slate-300 rounded-lg text-sm" />
           </div>
-          <div class="sm:col-span-2">
-            <label class="block text-sm font-medium text-slate-700 mb-1">Alamat Lengkap & Kontak</label>
-            <input type="text" id="set-alamat" required class="w-full px-3.5 py-2 border border-slate-300 rounded-lg text-sm" />
+          <div>
+            <label class="block text-sm font-medium text-slate-700 mb-1">Tujuan Surat (Kepada Yth.)</label>
+            <input type="text" id="set-tujuan-surat" required class="w-full px-3.5 py-2 border border-slate-300 rounded-lg text-sm" />
           </div>
           <div>
-            <label class="block text-sm font-medium text-slate-700 mb-1">Kota / Kabupaten Surat</label>
+            <label class="block text-sm font-medium text-slate-700 mb-1">Kota / Tempat Surat</label>
             <input type="text" id="set-kota" required class="w-full px-3.5 py-2 border border-slate-300 rounded-lg text-sm" />
           </div>
-          <div>
-            <label class="block text-sm font-medium text-slate-700 mb-1">Kode Klasifikasi Surat Cuti</label>
-            <input type="text" id="set-kode-surat" required class="w-full px-3.5 py-2 border border-slate-300 rounded-lg text-sm" />
+          <div class="sm:col-span-2">
+            <label class="block text-sm font-medium text-slate-700 mb-1">Jabatan Pejabat yang Menyetujui</label>
+            <input type="text" id="set-kepala-jabatan" required class="w-full px-3.5 py-2 border border-slate-300 rounded-lg text-sm" />
           </div>
           <div>
-            <label class="block text-sm font-medium text-slate-700 mb-1">Nama Kepala / Pejabat Berwenang</label>
+            <label class="block text-sm font-medium text-slate-700 mb-1">Nama Kepala Sekolah / Pejabat</label>
             <input type="text" id="set-kepala-nama" required class="w-full px-3.5 py-2 border border-slate-300 rounded-lg text-sm" />
           </div>
           <div>
-            <label class="block text-sm font-medium text-slate-700 mb-1">NIP Kepala / Pejabat Berwenang</label>
+            <label class="block text-sm font-medium text-slate-700 mb-1">NIP Kepala Sekolah / Pejabat</label>
             <input type="text" id="set-kepala-nip" required class="w-full px-3.5 py-2 border border-slate-300 rounded-lg text-sm" />
-          </div>
-          <div class="sm:col-span-2">
-            <label class="block text-sm font-medium text-slate-700 mb-1">Jabatan Penandatangan</label>
-            <input type="text" id="set-kepala-jabatan" required class="w-full px-3.5 py-2 border border-slate-300 rounded-lg text-sm" />
           </div>
         </div>
 
@@ -237,48 +275,61 @@
   </main>
 
   <!-- MODAL: FORM PENGAJUAN CUTI -->
-  <div id="modal-cuti" class="fixed inset-0 bg-slate-900/50 hidden items-center justify-center p-4 z-50 no-print">
-    <div class="bg-white rounded-xl max-w-lg w-full p-6 shadow-xl space-y-4">
+  <div id="modal-cuti" class="fixed inset-0 bg-slate-900/50 hidden items-center justify-center p-4 z-50 overflow-y-auto no-print">
+    <div class="bg-white rounded-xl max-w-lg w-full p-6 shadow-xl space-y-4 my-8">
       <div class="flex justify-between items-center border-b border-slate-100 pb-3">
-        <h3 class="text-lg font-bold text-slate-800">Form Pengajuan Cuti</h3>
-        <button onclick="closeModal('modal-cuti')" class="text-slate-400 hover:text-slate-600 text-xl">&times;</button>
+        <h3 class="text-lg font-bold text-slate-800">Form Permintaan Cuti</h3>
+        <button onclick="closeModal('modal-cuti')" class="text-slate-400 hover:text-slate-600 text-2xl leading-none">&times;</button>
       </div>
-      <form onsubmit="submitCuti(event)" class="space-y-4">
+      <form onsubmit="submitCuti(event)" class="space-y-3.5">
         <div>
           <label class="block text-sm font-medium text-slate-700 mb-1">Pilih Pegawai</label>
-          <select id="cuti-pegawai-id" required class="w-full px-3.5 py-2 border border-slate-300 rounded-lg text-sm"></select>
+          <select id="cuti-pegawai-id" onchange="onPegawaiSelectChange()" required class="w-full px-3.5 py-2 border border-slate-300 rounded-lg text-sm"></select>
         </div>
         <div>
-          <label class="block text-sm font-medium text-slate-700 mb-1">Jenis Cuti</label>
+          <label class="block text-sm font-medium text-slate-700 mb-1">Jenis Cuti yang Diambil</label>
           <select id="cuti-jenis" required class="w-full px-3.5 py-2 border border-slate-300 rounded-lg text-sm">
-            <option value="Cuti Tahunan">Cuti Tahunan</option>
-            <option value="Cuti Sakit">Cuti Sakit</option>
-            <option value="Cuti Melahirkan">Cuti Melahirkan</option>
-            <option value="Cuti Karena Alasan Penting">Cuti Karena Alasan Penting</option>
-            <option value="Cuti Besar">Cuti Besar</option>
+            <option value="Cuti Tahunan">1. Cuti Tahunan</option>
+            <option value="Cuti Besar">2. Cuti Besar</option>
+            <option value="Cuti Sakit">3. Cuti Sakit</option>
+            <option value="Cuti Melahirkan">4. Cuti Melahirkan</option>
+            <option value="Cuti Karena Alasan Penting">5. Cuti Karena Alasan Penting</option>
+            <option value="Cuti Di Luar Tanggungan Negara">6. Cuti Di Luar Tanggungan Negara</option>
           </select>
         </div>
         <div class="grid grid-cols-2 gap-3">
           <div>
-            <label class="block text-sm font-medium text-slate-700 mb-1">Tanggal Mulai</label>
+            <label class="block text-sm font-medium text-slate-700 mb-1">Mulai Tanggal</label>
             <input type="date" id="cuti-mulai" onchange="updateHitungHari()" required class="w-full px-3.5 py-2 border border-slate-300 rounded-lg text-sm" />
           </div>
           <div>
-            <label class="block text-sm font-medium text-slate-700 mb-1">Tanggal Selesai</label>
+            <label class="block text-sm font-medium text-slate-700 mb-1">Sampai Dengan (s/d)</label>
             <input type="date" id="cuti-selesai" onchange="updateHitungHari()" required class="w-full px-3.5 py-2 border border-slate-300 rounded-lg text-sm" />
           </div>
         </div>
-        <div class="bg-blue-50 text-blue-800 px-3.5 py-2 rounded-lg text-sm flex justify-between">
-          <span>Estimasi Hari Kerja (Senin–Jumat):</span>
-          <strong id="cuti-estimasi-hari">0 hari</strong>
+        <div class="grid grid-cols-2 gap-3 items-center">
+          <div>
+            <label class="block text-sm font-medium text-slate-700 mb-1">Lama Cuti (Hari)</label>
+            <input type="number" id="cuti-hari" min="1" max="90" value="1" required class="w-full px-3.5 py-2 border border-slate-300 rounded-lg text-sm" />
+          </div>
+          <div>
+            <label class="block text-sm font-medium text-slate-700 mb-1">Tanggal Surat Pengajuan</label>
+            <input type="date" id="cuti-tanggal-surat" required class="w-full px-3.5 py-2 border border-slate-300 rounded-lg text-sm" />
+          </div>
         </div>
         <div>
           <label class="block text-sm font-medium text-slate-700 mb-1">Alasan Cuti</label>
-          <textarea id="cuti-alasan" rows="2" required placeholder="Contoh: Keperluan keluarga di luar kota" class="w-full px-3.5 py-2 border border-slate-300 rounded-lg text-sm"></textarea>
+          <textarea id="cuti-alasan" rows="2" required placeholder="Contoh: Keperluan keluarga / Upacara agama" class="w-full px-3.5 py-2 border border-slate-300 rounded-lg text-sm"></textarea>
         </div>
-        <div>
-          <label class="block text-sm font-medium text-slate-700 mb-1">Alamat Selama Menjalankan Cuti</label>
-          <input type="text" id="cuti-alamat" required placeholder="Alamat lengkap & nomor telepon" class="w-full px-3.5 py-2 border border-slate-300 rounded-lg text-sm" />
+        <div class="grid grid-cols-1 sm:grid-cols-3 gap-3">
+          <div class="sm:col-span-2">
+            <label class="block text-sm font-medium text-slate-700 mb-1">Alamat Selama Menjalankan Cuti</label>
+            <input type="text" id="cuti-alamat" required placeholder="Alamat lengkap selama cuti" class="w-full px-3.5 py-2 border border-slate-300 rounded-lg text-sm" />
+          </div>
+          <div>
+            <label class="block text-sm font-medium text-slate-700 mb-1">No. Telp / HP</label>
+            <input type="text" id="cuti-telp" required placeholder="0812..." class="w-full px-3.5 py-2 border border-slate-300 rounded-lg text-sm" />
+          </div>
         </div>
         <div class="flex justify-end gap-2 pt-2">
           <button type="button" onclick="closeModal('modal-cuti')" class="px-4 py-2 border border-slate-300 rounded-lg text-sm font-medium text-slate-600 hover:bg-slate-50">Batal</button>
@@ -289,33 +340,56 @@
   </div>
 
   <!-- MODAL: FORM PEGAWAI -->
-  <div id="modal-pegawai" class="fixed inset-0 bg-slate-900/50 hidden items-center justify-center p-4 z-50 no-print">
-    <div class="bg-white rounded-xl max-w-md w-full p-6 shadow-xl space-y-4">
+  <div id="modal-pegawai" class="fixed inset-0 bg-slate-900/50 hidden items-center justify-center p-4 z-50 overflow-y-auto no-print">
+    <div class="bg-white rounded-xl max-w-lg w-full p-6 shadow-xl space-y-4 my-8">
       <div class="flex justify-between items-center border-b border-slate-100 pb-3">
         <h3 class="text-lg font-bold text-slate-800" id="modal-pegawai-title">Tambah Data Pegawai</h3>
-        <button onclick="closeModal('modal-pegawai')" class="text-slate-400 hover:text-slate-600 text-xl">&times;</button>
+        <button onclick="closeModal('modal-pegawai')" class="text-slate-400 hover:text-slate-600 text-2xl leading-none">&times;</button>
       </div>
-      <form onsubmit="submitPegawai(event)" class="space-y-4">
+      <form onsubmit="submitPegawai(event)" class="space-y-3.5">
         <input type="hidden" id="pegawai-id" />
-        <div>
-          <label class="block text-sm font-medium text-slate-700 mb-1">NIP</label>
-          <input type="text" id="pegawai-nip" required class="w-full px-3.5 py-2 border border-slate-300 rounded-lg text-sm" />
+        <div class="grid grid-cols-1 sm:grid-cols-2 gap-3">
+          <div class="sm:col-span-2">
+            <label class="block text-sm font-medium text-slate-700 mb-1">Nama Lengkap & Gelar</label>
+            <input type="text" id="pegawai-nama" required class="w-full px-3.5 py-2 border border-slate-300 rounded-lg text-sm" />
+          </div>
+          <div>
+            <label class="block text-sm font-medium text-slate-700 mb-1">NIP (Isi "-" jika belum ada)</label>
+            <input type="text" id="pegawai-nip" value="-" required class="w-full px-3.5 py-2 border border-slate-300 rounded-lg text-sm" />
+          </div>
+          <div>
+            <label class="block text-sm font-medium text-slate-700 mb-1">No. Telp / HP</label>
+            <input type="text" id="pegawai-telp" placeholder="0812..." required class="w-full px-3.5 py-2 border border-slate-300 rounded-lg text-sm" />
+          </div>
+          <div>
+            <label class="block text-sm font-medium text-slate-700 mb-1">Jabatan / Pangkat Gol</label>
+            <input type="text" id="pegawai-jabatan" value="-" required class="w-full px-3.5 py-2 border border-slate-300 rounded-lg text-sm" />
+          </div>
+          <div>
+            <label class="block text-sm font-medium text-slate-700 mb-1">Masa Kerja</label>
+            <input type="text" id="pegawai-masakerja" placeholder="Contoh: 1 Tahun 3 Bulan" required class="w-full px-3.5 py-2 border border-slate-300 rounded-lg text-sm" />
+          </div>
+          <div class="sm:col-span-2">
+            <label class="block text-sm font-medium text-slate-700 mb-1">Unit Kerja</label>
+            <input type="text" id="pegawai-unit" value="SMP Negeri 9 Denpasar" required class="w-full px-3.5 py-2 border border-slate-300 rounded-lg text-sm" />
+          </div>
         </div>
-        <div>
-          <label class="block text-sm font-medium text-slate-700 mb-1">Nama Lengkap & Gelar</label>
-          <input type="text" id="pegawai-nama" required class="w-full px-3.5 py-2 border border-slate-300 rounded-lg text-sm" />
-        </div>
-        <div>
-          <label class="block text-sm font-medium text-slate-700 mb-1">Jabatan</label>
-          <input type="text" id="pegawai-jabatan" required class="w-full px-3.5 py-2 border border-slate-300 rounded-lg text-sm" />
-        </div>
-        <div>
-          <label class="block text-sm font-medium text-slate-700 mb-1">Unit Kerja</label>
-          <input type="text" id="pegawai-unit" required class="w-full px-3.5 py-2 border border-slate-300 rounded-lg text-sm" />
-        </div>
-        <div>
-          <label class="block text-sm font-medium text-slate-700 mb-1">Kuota Cuti Tahunan (Hari)</label>
-          <input type="number" id="pegawai-kuota" min="0" max="30" value="12" required class="w-full px-3.5 py-2 border border-slate-300 rounded-lg text-sm" />
+        <div class="border-t border-slate-100 pt-3">
+          <p class="text-xs font-semibold text-slate-600 mb-2">Catatan Sisa Cuti Tahunan (Hari)</p>
+          <div class="grid grid-cols-3 gap-3">
+            <div>
+              <label class="block text-xs text-slate-600 mb-1">Sisa N-2</label>
+              <input type="number" id="pegawai-n2" min="0" max="30" value="12" required class="w-full px-3 py-1.5 border border-slate-300 rounded-lg text-sm" />
+            </div>
+            <div>
+              <label class="block text-xs text-slate-600 mb-1">Sisa N-1</label>
+              <input type="number" id="pegawai-n1" min="0" max="30" value="12" required class="w-full px-3 py-1.5 border border-slate-300 rounded-lg text-sm" />
+            </div>
+            <div>
+              <label class="block text-xs text-slate-600 mb-1">Sisa N (Berjalan)</label>
+              <input type="number" id="pegawai-kuota" min="0" max="30" value="12" required class="w-full px-3 py-1.5 border border-slate-300 rounded-lg text-sm" />
+            </div>
+          </div>
         </div>
         <div class="flex justify-end gap-2 pt-2">
           <button type="button" onclick="closeModal('modal-pegawai')" class="px-4 py-2 border border-slate-300 rounded-lg text-sm font-medium text-slate-600 hover:bg-slate-50">Batal</button>
@@ -325,106 +399,268 @@
     </div>
   </div>
 
-  <!-- MODAL: PRATINJAU & CETAK SURAT CUTI -->
-  <div id="modal-surat" class="fixed inset-0 bg-slate-900/60 hidden items-center justify-center p-4 z-50 overflow-y-auto">
-    <div class="bg-white rounded-xl max-w-3xl w-full shadow-2xl overflow-hidden my-8">
-      <div class="bg-slate-800 text-white px-6 py-3.5 flex justify-between items-center no-print">
-        <span class="font-medium text-sm">Pratinjau Dokumen Surat Cuti</span>
-        <div class="flex gap-2">
+  <!-- MODAL: PRATINJAU & CETAK SURAT CUTI (FORMAT FORMULIR BKN / SMP NEGERI 9 DENPASAR) -->
+  <div id="modal-surat" class="fixed inset-0 bg-slate-900/75 hidden z-50 overflow-y-auto p-3 sm:p-6">
+    <div id="modal-surat-box" class="bg-white rounded-xl max-w-4xl w-full mx-auto shadow-2xl overflow-hidden">
+      <!-- Toolbar Cetak -->
+      <div class="bg-slate-800 text-white px-5 py-3 flex flex-wrap justify-between items-center gap-3 sticky top-0 z-10 no-print">
+        <span class="font-medium text-sm">Pratinjau Formulir Permintaan dan Pemberian Cuti</span>
+        <div class="flex flex-wrap gap-2">
+          <button onclick="downloadWordDoc()" class="bg-blue-600 hover:bg-blue-700 text-white px-3.5 py-1.5 rounded-lg text-sm font-medium transition">Unduh Word (.doc)</button>
           <button onclick="window.print()" class="bg-emerald-600 hover:bg-emerald-700 text-white px-3.5 py-1.5 rounded-lg text-sm font-medium transition">Cetak / Simpan PDF</button>
-          <button onclick="closeModal('modal-surat')" class="bg-slate-700 hover:bg-slate-600 text-white px-3 py-1.5 rounded-lg text-sm">Tutup</button>
+          <button onclick="closeModal('modal-surat')" class="bg-rose-600 hover:bg-rose-700 text-white px-3.5 py-1.5 rounded-lg text-sm font-medium transition">Tutup</button>
         </div>
       </div>
 
-      <div id="print-area" class="p-10 bg-white text-black serif-doc text-[12pt] leading-relaxed">
-        <div class="text-center border-b-4 border-double border-black pb-3 mb-6">
-          <p class="text-sm font-bold uppercase tracking-wide" id="doc-instansi-induk"></p>
-          <h2 class="text-lg font-bold uppercase" id="doc-nama-instansi"></h2>
-          <p class="text-xs" id="doc-alamat"></p>
+      <!-- Area Dokumen Surat -->
+      <div id="print-area" class="p-6 sm:p-10 bg-white text-black serif-doc text-[11pt] leading-snug">
+        <!-- Tanggal Bali & Alamat Tujuan -->
+        <div class="flex justify-end mb-4">
+          <div class="w-80 text-left text-[11pt] text-black">
+            <p class="mb-2 text-black" id="doc-tanggal-bali"></p>
+            <p>Kepada</p>
+            <p>Yth. <span id="doc-tujuan-surat"></span></p>
+            <p class="pl-6">di -</p>
+            <p class="pl-12" id="doc-kota-tujuan"></p>
+          </div>
         </div>
 
-        <div class="text-center mb-6">
-          <h3 class="font-bold underline uppercase text-base">SURAT IZIN CUTI PEGAWAI</h3>
-          <p class="text-sm" id="doc-nomor-surat"></p>
+        <!-- Judul Formulir -->
+        <div class="text-center mb-3">
+          <h3 class="font-bold uppercase text-[12pt] tracking-wide text-black">FORMULIR PERMINTAAN DAN PEMBERIAN CUTI</h3>
         </div>
 
-        <p class="mb-4">Diberikan izin cuti kepada Pegawai di lingkungan <span id="doc-unit-instansi"></span> dengan rincian sebagai berikut:</p>
-
-        <table class="w-full mb-5 text-sm">
-          <tr><td class="w-48 py-1">Nama</td><td class="w-4">:</td><td class="font-bold" id="doc-pegawai-nama"></td></tr>
-          <tr><td class="py-1">NIP</td><td>:</td><td id="doc-pegawai-nip"></td></tr>
-          <tr><td class="py-1">Jabatan</td><td>:</td><td id="doc-pegawai-jabatan"></td></tr>
-          <tr><td class="py-1">Unit Kerja</td><td>:</td><td id="doc-pegawai-unit"></td></tr>
-          <tr><td class="py-1">Jenis Cuti</td><td>:</td><td id="doc-cuti-jenis"></td></tr>
-          <tr><td class="py-1">Lama Cuti</td><td>:</td><td id="doc-cuti-lama"></td></tr>
-          <tr><td class="py-1">Terhitung Mulai Tanggal</td><td>:</td><td id="doc-cuti-periode"></td></tr>
-          <tr><td class="py-1">Alasan Cuti</td><td>:</td><td id="doc-cuti-alasan"></td></tr>
-          <tr><td class="py-1">Alamat Selama Cuti</td><td>:</td><td id="doc-cuti-alamat"></td></tr>
+        <!-- I. DATA PEGAWAI -->
+        <table class="doc-table">
+          <tr>
+            <td colspan="4" class="doc-section-title">I. DATA PEGAWAI</td>
+          </tr>
+          <tr>
+            <td style="width: 18%;">Nama</td>
+            <td style="width: 34%;" id="doc-pegawai-nama"></td>
+            <td style="width: 18%;">NIP</td>
+            <td style="width: 30%;" id="doc-pegawai-nip"></td>
+          </tr>
+          <tr>
+            <td>Jabatan / Pangkat Gol</td>
+            <td id="doc-pegawai-jabatan"></td>
+            <td>Masa Kerja</td>
+            <td id="doc-pegawai-masakerja"></td>
+          </tr>
+          <tr>
+            <td>Unit Kerja</td>
+            <td colspan="3" id="doc-pegawai-unit"></td>
+          </tr>
         </table>
 
-        <p class="mb-4 text-justify">Dengan ketentuan sebagai berikut:</p>
-        <ol class="list-decimal ml-6 mb-8 space-y-1 text-sm">
-          <li>Sebelum menjalankan cuti wajib menyerahkan pekerjaan kepada atasan langsung atau pejabat lain yang ditunjuk.</li>
-          <li>Setelah selesai menjalankan cuti wajib melaporkan diri kepada atasan langsung dan bekerja kembali sebagaimana mestinya.</li>
-        </ol>
+        <!-- II. JENIS CUTI YANG DIAMBIL -->
+        <table class="doc-table">
+          <tr>
+            <td colspan="4" class="doc-section-title">II. JENIS CUTI YANG DIAMBIL**</td>
+          </tr>
+          <tr>
+            <td style="width: 42%;">1. Cuti Tahunan</td>
+            <td style="width: 8%; text-align: center; font-weight: bold;" id="chk-cuti-1"></td>
+            <td style="width: 42%;">2. Cuti Besar</td>
+            <td style="width: 8%; text-align: center; font-weight: bold;" id="chk-cuti-2"></td>
+          </tr>
+          <tr>
+            <td>3. Cuti Sakit</td>
+            <td style="text-align: center; font-weight: bold;" id="chk-cuti-3"></td>
+            <td>4. Cuti Melahirkan</td>
+            <td style="text-align: center; font-weight: bold;" id="chk-cuti-4"></td>
+          </tr>
+          <tr>
+            <td>5. Cuti Karena Alasan Penting</td>
+            <td style="text-align: center; font-weight: bold;" id="chk-cuti-5"></td>
+            <td>6. Cuti Di Luar Tanggungan Negara</td>
+            <td style="text-align: center; font-weight: bold;" id="chk-cuti-6"></td>
+          </tr>
+        </table>
 
-        <div class="flex justify-end mt-10">
-          <div class="w-72 text-sm">
-            <p><span id="doc-kota"></span>, <span id="doc-tanggal-surat"></span></p>
-            <p id="doc-kepala-jabatan" class="mb-20"></p>
-            <p class="font-bold underline" id="doc-kepala-nama"></p>
-            <p>NIP. <span id="doc-kepala-nip"></span></p>
-          </div>
+        <!-- III. ALASAN CUTI -->
+        <table class="doc-table">
+          <tr>
+            <td class="doc-section-title">III. ALASAN CUTI</td>
+          </tr>
+          <tr>
+            <td style="min-height: 36px; height: 36px;" id="doc-cuti-alasan"></td>
+          </tr>
+        </table>
+
+        <!-- IV. LAMANYA CUTI -->
+        <table class="doc-table">
+          <tr>
+            <td colspan="6" class="doc-section-title">IV. LAMANYA CUTI</td>
+          </tr>
+          <tr>
+            <td style="width: 12%;">Selama</td>
+            <td style="width: 20%;" id="doc-cuti-lama"></td>
+            <td style="width: 18%;">Mulai Tanggal</td>
+            <td style="width: 22%;" id="doc-cuti-mulai"></td>
+            <td style="width: 6%; text-align: center;">s/d</td>
+            <td style="width: 22%;" id="doc-cuti-selesai"></td>
+          </tr>
+        </table>
+
+        <!-- V. CATATAN CUTI -->
+        <table class="doc-table">
+          <tr>
+            <td colspan="5" class="doc-section-title">V. CATATAN CUTI***</td>
+          </tr>
+          <tr>
+            <td colspan="3" style="width: 50%; font-weight: bold;">1. CUTI TAHUNAN</td>
+            <td style="width: 38%;">2. CUTI BESAR</td>
+            <td style="width: 12%; text-align: center;">-</td>
+          </tr>
+          <tr>
+            <td style="width: 12%; text-align: center;">Tahun</td>
+            <td style="width: 12%; text-align: center;">Sisa</td>
+            <td style="width: 26%; text-align: center;">Keterangan</td>
+            <td>3. CUTI SAKIT</td>
+            <td style="text-align: center;">-</td>
+          </tr>
+          <tr>
+            <td style="text-align: center;">N-2</td>
+            <td style="text-align: center;" id="doc-sisa-n2">12</td>
+            <td></td>
+            <td>4. CUTI MELAHIRKAN</td>
+            <td style="text-align: center;">-</td>
+          </tr>
+          <tr>
+            <td style="text-align: center;">N-1</td>
+            <td style="text-align: center;" id="doc-sisa-n1">12</td>
+            <td></td>
+            <td>5. CUTI KARENA ALASAN PENTING</td>
+            <td style="text-align: center;">-</td>
+          </tr>
+          <tr>
+            <td style="text-align: center;">N</td>
+            <td style="text-align: center;" id="doc-sisa-n">12</td>
+            <td></td>
+            <td>6. CUTI DI LUAR TANGGUNGAN NEGARA</td>
+            <td style="text-align: center;">-</td>
+          </tr>
+        </table>
+
+        <!-- VI. ALAMAT SELAMA MENJALANKAN CUTI -->
+        <table class="doc-table">
+          <tr>
+            <td colspan="3" class="doc-section-title">VI. ALAMAT SELAMA MENJALANKAN CUTI</td>
+          </tr>
+          <tr>
+            <td style="width: 50%;" rowspan="2" id="doc-cuti-alamat"></td>
+            <td style="width: 14%;">TELP</td>
+            <td style="width: 36%;" id="doc-cuti-telp"></td>
+          </tr>
+          <tr>
+            <td colspan="2" style="text-align: center; padding-top: 8px; padding-bottom: 8px;">
+              <p>Hormat saya,</p>
+              <div style="height: 48px;"></div>
+              <p class="font-bold" id="doc-ttd-pemohon-nama"></p>
+              <p>NIP. <span id="doc-ttd-pemohon-nip"></span></p>
+            </td>
+          </tr>
+        </table>
+
+        <!-- VII. PERTIMBANGAN ATASAN LANGSUNG -->
+        <table class="doc-table">
+          <tr>
+            <td colspan="4" class="doc-section-title">VII. PERTIMBANGAN ATASAN LANGSUNG**</td>
+          </tr>
+          <tr>
+            <td style="width: 25%; text-align: center;">DISETUJUI</td>
+            <td style="width: 25%; text-align: center;">PERUBAHAN****</td>
+            <td style="width: 25%; text-align: center;">DITANGGUHKAN****</td>
+            <td style="width: 25%; text-align: center;">TIDAK DISETUJUI****</td>
+          </tr>
+          <tr>
+            <td style="height: 26px; text-align: center; font-weight: bold;" id="chk-status-disetujui"></td>
+            <td style="text-align: center; font-weight: bold;" id="chk-status-perubahan"></td>
+            <td style="text-align: center; font-weight: bold;" id="chk-status-ditangguhkan"></td>
+            <td style="text-align: center; font-weight: bold;" id="chk-status-ditolak"></td>
+          </tr>
+          <tr>
+            <td colspan="2" style="border-right: none;"></td>
+            <td colspan="2" style="border-left: none; text-align: center; padding-top: 8px; padding-bottom: 8px;">
+              <p id="doc-status-label">Disetujui</p>
+              <p id="doc-kepala-jabatan"></p>
+              <div style="height: 52px;"></div>
+              <p class="font-bold underline" id="doc-kepala-nama"></p>
+              <p>NIP. <span id="doc-kepala-nip"></span></p>
+            </td>
+          </tr>
+        </table>
+
+        <!-- Catatan Kaki -->
+        <div class="mt-2 text-[9.5pt] leading-tight text-black">
+          <p>Catatan :</p>
+          <table style="width: 100%; border-collapse: collapse; font-size: 9.5pt;">
+            <tr><td style="width: 45px;">*</td><td>Coret yang tidak perlu</td></tr>
+            <tr><td>**</td><td>Pilih salah satu dengan memberi tanda centang (&radic;)</td></tr>
+            <tr><td>***</td><td>Diisi oleh pejabat yang menangani bidang kepegawaian sebelum PNS mengajukan cuti</td></tr>
+            <tr><td>****</td><td>Diberi tanda centang dan alasannya</td></tr>
+            <tr><td>N</td><td>= Cuti tahun berjalan</td></tr>
+            <tr><td>N-1</td><td>= Sisa Cuti 1 tahun sebelumnya</td></tr>
+            <tr><td>N-2</td><td>= Sisa cuti 2 tahun sebelumnya</td></tr>
+          </table>
         </div>
       </div>
     </div>
   </div>
 
   <script>
-    const STORAGE_KEY = 'sicuti_web_data_v1';
+    const STORAGE_KEY = 'sicuti_spensya_v2';
+    let currentPreviewCutiId = null;
 
     const defaultData = {
       pengaturan: {
-        instansiInduk: 'PEMERINTAH KOTA DENPASAR',
-        namaInstansi: 'DINAS PENDIDIKAN KEPEMUDAAN DAN OLAHRAGA',
-        alamat: 'Jl. Mawar No. 15 Denpasar, Telp. (0361) 223344',
+        namaInstansi: 'SMP Negeri 9 Denpasar',
+        tujuanSurat: 'Kepala SMP Negeri 9 Denpasar',
         kota: 'Denpasar',
-        kodeSurat: '800.1.11.4',
-        kepalaNama: 'Drs. I Wayan Sudarma, M.Pd.',
-        kepalaNip: '19700512 199512 1 002',
-        kepalaJabatan: 'Kepala Unit Kerja'
+        kepalaJabatan: 'Kepala SMP Negeri 9 Denpasar',
+        kepalaNama: 'Andromeda Ken Prabuhening, S.Pd, M.Pd',
+        kepalaNip: '19900427 201903 2 013'
       },
       pegawai: [
-        { id: 'p1', nip: '19880415 201503 1 004', nama: 'I Made Arya Putra, S.Pd.', jabatan: 'Guru Mata Pelajaran', unit: 'Bagian Akademik', kuota: 10 },
-        { id: 'p2', nip: '19920921 201902 2 008', nama: 'Ni Luh Putu Sari Dewi, S.Kom.', jabatan: 'Pranata Komputer', unit: 'Tata Usaha & IT', kuota: 12 },
-        { id: 'p3', nip: '19851103 201001 1 011', nama: 'I Ketut Wirawan, S.E.', jabatan: 'Pengadministrasi Kepegawaian', unit: 'Subbag Umum', kuota: 9 }
+        {
+          id: 'p1',
+          nip: '-',
+          nama: 'Kadek Suwis Satria Atmaja, S.Pd.',
+          jabatan: '-',
+          masaKerja: '1 Tahun 3 Bulan',
+          unit: 'SMP Negeri 9 Denpasar',
+          telp: '08123950850',
+          n2: 12,
+          n1: 12,
+          kuota: 8
+        },
+        {
+          id: 'p2',
+          nip: '19920921 201902 2 008',
+          nama: 'Ni Luh Putu Sari Dewi, S.Kom.',
+          jabatan: 'Pranata Komputer',
+          masaKerja: '7 Tahun 8 Bulan',
+          unit: 'SMP Negeri 9 Denpasar',
+          telp: '081236778899',
+          n2: 12,
+          n1: 12,
+          kuota: 12
+        }
       ],
       cuti: [
         {
           id: 'c1',
-          nomorSurat: '800.1.11.4 / 001 / SICUTI / 2026',
           pegawaiId: 'p1',
           jenis: 'Cuti Tahunan',
-          mulai: '2026-12-14',
-          selesai: '2026-12-15',
-          hari: 2,
-          alasan: 'Upacara keagamaan keluarga',
-          alamat: 'Jl. Gatot Subroto Timur No. 45, Denpasar',
+          mulai: '2026-10-13',
+          selesai: '2026-10-16',
+          hari: 4,
+          alasan: 'Kab. Buleleng, Kec. Sawan, Desa Sangsit',
+          alamat: 'Kab. Buleleng, Kec. Sawan, Desa Sangsit',
+          telp: '08123950850',
           status: 'Disetujui',
-          tanggalPengajuan: '2026-12-10'
-        },
-        {
-          id: 'c2',
-          nomorSurat: '800.1.11.4 / 002 / SICUTI / 2026',
-          pegawaiId: 'p2',
-          jenis: 'Cuti Tahunan',
-          mulai: '2026-12-21',
-          selesai: '2026-12-23',
-          hari: 3,
-          alasan: 'Keperluan keluarga di Singaraja',
-          alamat: 'Jl. Ahmad Yani No. 12, Singaraja',
-          status: 'Menunggu',
-          tanggalPengajuan: '2026-12-10'
+          tanggalPengajuan: '2026-10-06'
         }
       ]
     };
@@ -436,10 +672,47 @@
       refreshAll();
     }
 
+    // Perhitungan Kalender Bali (Saptawara, Pancawara, Wuku) berdasarkan referensi 6 Oktober 2026 = Buda Paing Wayang
+    function getTanggalBali(dateStr) {
+      if (!dateStr) return '';
+      const [y, m, d] = dateStr.split('-').map(Number);
+      const targetUtc = Date.UTC(y, m - 1, d);
+      const refUtc = Date.UTC(2026, 9, 6); // 6 Oktober 2026 = Buda (3), Paing (1), Wayang (26)
+      const diffDays = Math.round((targetUtc - refUtc) / 86400000);
+
+      const saptawara = ['Redite', 'Soma', 'Anggara', 'Buda', 'Wraspati', 'Sukra', 'Saniscara'];
+      const pancawara = ['Umanis', 'Paing', 'Pon', 'Wage', 'Kliwon'];
+      const wukuList = [
+        'Sinta', 'Landep', 'Ukir', 'Kulantir', 'Tolu', 'Gumbreg', 'Wariga', 'Warigadean',
+        'Julungwangi', 'Sungsang', 'Dungulan', 'Kuningan', 'Langkir', 'Medangsia', 'Pujut',
+        'Pahang', 'Krulut', 'Merakih', 'Tambir', 'Medangkungan', 'Matal', 'Uye', 'Menail',
+        'Prangbakat', 'Bala', 'Ugu', 'Wayang', 'Klawu', 'Dukut', 'Watugunung'
+      ];
+
+      const mod = (n, m) => ((n % m) + m) % m;
+      const saptaIdx = mod(3 + diffDays, 7);
+      const pancaIdx = mod(1 + diffDays, 5);
+      // Offset hari dalam siklus 210 hari pawukon: Wayang (idx 26) hari Buda (idx 3) => 26*7 + 3 = 185
+      const pawukonDay = mod(185 + diffDays, 210);
+      const wukuIdx = Math.floor(pawukonDay / 7);
+
+      const bulanID = ['Januari','Februari','Maret','April','Mei','Juni','Juli','Agustus','September','Oktober','November','Desember'];
+      return `${saptawara[saptaIdx]} ${pancawara[pancaIdx]} ${wukuList[wukuIdx]} ${d} ${bulanID[m - 1]} ${y}`;
+    }
+
+    function formatTanggalID(dateStr) {
+      if (!dateStr) return '-';
+      const [y, m, d] = dateStr.split('-').map(Number);
+      const bulan = ['Januari','Februari','Maret','April','Mei','Juni','Juli','Agustus','September','Oktober','November','Desember'];
+      return `${d} ${bulan[m - 1]} ${y}`;
+    }
+
     function hitungHariKerja(mulaiStr, selesaiStr) {
-      if (!mulaiStr || !selesaiStr) return 0;
-      const start = new Date(mulaiStr);
-      const end = new Date(selesaiStr);
+      if (!mulaiStr || !selesaiStr) return 1;
+      const [y1, m1, d1] = mulaiStr.split('-').map(Number);
+      const [y2, m2, d2] = selesaiStr.split('-').map(Number);
+      const start = new Date(y1, m1 - 1, d1);
+      const end = new Date(y2, m2 - 1, d2);
       if (end < start) return 0;
       let count = 0;
       const cur = new Date(start);
@@ -448,14 +721,7 @@
         if (day !== 0 && day !== 6) count++;
         cur.setDate(cur.getDate() + 1);
       }
-      return count;
-    }
-
-    function formatTanggalID(dateStr) {
-      if (!dateStr) return '-';
-      const bulan = ['Januari','Februari','Maret','April','Mei','Juni','Juli','Agustus','September','Oktober','November','Desember'];
-      const d = new Date(dateStr);
-      return `${d.getDate()} ${bulan[d.getMonth()]} ${d.getFullYear()}`;
+      return count || 1;
     }
 
     function switchTab(tabName) {
@@ -522,7 +788,7 @@
 
       const filtered = [...appData.cuti].reverse().filter(c => {
         const p = appData.pegawai.find(x => x.id === c.pegawaiId) || { nama: '', nip: '' };
-        const matchSearch = p.nama.toLowerCase().includes(q) || c.nomorSurat.toLowerCase().includes(q) || c.jenis.toLowerCase().includes(q);
+        const matchSearch = p.nama.toLowerCase().includes(q) || c.jenis.toLowerCase().includes(q) || c.alasan.toLowerCase().includes(q);
         const matchStatus = st === 'ALL' || c.status === st;
         return matchSearch && matchStatus;
       });
@@ -531,13 +797,13 @@
         const p = appData.pegawai.find(x => x.id === c.pegawaiId) || { nama: 'Tidak diketahui', nip: '-' };
         return `
           <tr class="hover:bg-slate-50">
-            <td class="px-5 py-3.5 font-mono text-xs text-slate-600">${c.nomorSurat}</td>
+            <td class="px-5 py-3.5 text-xs text-slate-600">${formatTanggalID(c.tanggalPengajuan)}</td>
             <td class="px-5 py-3.5">
               <div class="font-medium text-slate-800">${p.nama}</div>
-              <div class="text-xs text-slate-500">${p.nip}</div>
+              <div class="text-xs text-slate-500">NIP. ${p.nip}</div>
             </td>
             <td class="px-5 py-3.5 text-slate-700">${c.jenis}</td>
-            <td class="px-5 py-3.5 text-slate-600 text-xs">${formatTanggalID(c.mulai)} s.d.<br>${formatTanggalID(c.selesai)}</td>
+            <td class="px-5 py-3.5 text-slate-600 text-xs">${formatTanggalID(c.mulai)} s/d<br>${formatTanggalID(c.selesai)}</td>
             <td class="px-5 py-3.5 font-medium">${c.hari} hari</td>
             <td class="px-5 py-3.5">${statusBadge(c.status)}</td>
             <td class="px-5 py-3.5 text-right space-x-1 whitespace-nowrap">
@@ -545,7 +811,7 @@
                 <button onclick="ubahStatusCuti('${c.id}', 'Disetujui')" class="px-2.5 py-1 bg-emerald-600 hover:bg-emerald-700 text-white rounded text-xs font-medium">Setujui</button>
                 <button onclick="ubahStatusCuti('${c.id}', 'Ditolak')" class="px-2.5 py-1 bg-rose-600 hover:bg-rose-700 text-white rounded text-xs font-medium">Tolak</button>
               ` : ''}
-              <button onclick="cetakSurat('${c.id}')" class="px-2.5 py-1 bg-slate-100 hover:bg-slate-200 text-slate-700 rounded text-xs font-medium">Surat</button>
+              <button onclick="cetakSurat('${c.id}')" class="px-2.5 py-1 bg-blue-50 hover:bg-blue-100 text-blue-700 border border-blue-200 rounded text-xs font-medium">Lihat & Cetak Surat</button>
               <button onclick="hapusCuti('${c.id}')" class="px-2 py-1 text-rose-600 hover:bg-rose-50 rounded text-xs">Hapus</button>
             </td>
           </tr>
@@ -562,10 +828,10 @@
 
       tbody.innerHTML = filtered.length ? filtered.map(p => `
         <tr class="hover:bg-slate-50">
-          <td class="px-5 py-3.5 font-mono text-xs text-slate-600">${p.nip}</td>
           <td class="px-5 py-3.5 font-medium text-slate-800">${p.nama}</td>
+          <td class="px-5 py-3.5 text-xs text-slate-600">${p.nip}</td>
           <td class="px-5 py-3.5 text-slate-600">${p.jabatan}</td>
-          <td class="px-5 py-3.5 text-slate-600">${p.unit}</td>
+          <td class="px-5 py-3.5 text-slate-600">${p.masaKerja || '-'}</td>
           <td class="px-5 py-3.5"><span class="px-2.5 py-1 bg-blue-50 text-blue-700 rounded-md font-semibold text-xs">${p.kuota} Hari</span></td>
           <td class="px-5 py-3.5 text-right space-x-2">
             <button onclick="openPegawaiModal('${p.id}')" class="text-blue-600 hover:underline text-xs font-medium">Edit</button>
@@ -577,36 +843,32 @@
 
     function loadPengaturanForm() {
       const s = appData.pengaturan;
-      document.getElementById('set-instansi-induk').value = s.instansiInduk;
       document.getElementById('set-nama-instansi').value = s.namaInstansi;
-      document.getElementById('set-alamat').value = s.alamat;
+      document.getElementById('set-tujuan-surat').value = s.tujuanSurat;
       document.getElementById('set-kota').value = s.kota;
-      document.getElementById('set-kode-surat').value = s.kodeSurat;
+      document.getElementById('set-kepala-jabatan').value = s.kepalaJabatan;
       document.getElementById('set-kepala-nama').value = s.kepalaNama;
       document.getElementById('set-kepala-nip').value = s.kepalaNip;
-      document.getElementById('set-kepala-jabatan').value = s.kepalaJabatan;
     }
 
     function savePengaturan(e) {
       e.preventDefault();
       appData.pengaturan = {
-        instansiInduk: document.getElementById('set-instansi-induk').value,
         namaInstansi: document.getElementById('set-nama-instansi').value,
-        alamat: document.getElementById('set-alamat').value,
+        tujuanSurat: document.getElementById('set-tujuan-surat').value,
         kota: document.getElementById('set-kota').value,
-        kodeSurat: document.getElementById('set-kode-surat').value,
+        kepalaJabatan: document.getElementById('set-kepala-jabatan').value,
         kepalaNama: document.getElementById('set-kepala-nama').value,
-        kepalaNip: document.getElementById('set-kepala-nip').value,
-        kepalaJabatan: document.getElementById('set-kepala-jabatan').value
+        kepalaNip: document.getElementById('set-kepala-nip').value
       };
       saveData();
-      alert('Pengaturan instansi berhasil disimpan.');
+      alert('Pengaturan instansi & pejabat penyetuju berhasil disimpan.');
     }
 
     function openModal(id) {
       const el = document.getElementById(id);
       el.classList.remove('hidden');
-      el.classList.add('flex');
+      if (id !== 'modal-surat') el.classList.add('flex');
     }
 
     function closeModal(id) {
@@ -615,14 +877,25 @@
       el.classList.remove('flex');
     }
 
+    function onPegawaiSelectChange() {
+      const pid = document.getElementById('cuti-pegawai-id').value;
+      const p = appData.pegawai.find(x => x.id === pid);
+      if (p && p.telp) {
+        document.getElementById('cuti-telp').value = p.telp;
+      }
+    }
+
     function openCutiModal() {
       const select = document.getElementById('cuti-pegawai-id');
-      select.innerHTML = appData.pegawai.map(p => `<option value="${p.id}">${p.nama} (Sisa Kuota: ${p.kuota} hari)</option>`).join('');
-      document.getElementById('cuti-mulai').value = '';
-      document.getElementById('cuti-selesai').value = '';
+      select.innerHTML = appData.pegawai.map(p => `<option value="${p.id}">${p.nama} (Sisa Cuti N: ${p.kuota} hari)</option>`).join('');
+      const today = new Date().toISOString().slice(0, 10);
+      document.getElementById('cuti-mulai').value = today;
+      document.getElementById('cuti-selesai').value = today;
+      document.getElementById('cuti-hari').value = 1;
+      document.getElementById('cuti-tanggal-surat').value = today;
       document.getElementById('cuti-alasan').value = '';
       document.getElementById('cuti-alamat').value = '';
-      document.getElementById('cuti-estimasi-hari').textContent = '0 hari';
+      onPegawaiSelectChange();
       openModal('modal-cuti');
     }
 
@@ -630,7 +903,9 @@
       const m = document.getElementById('cuti-mulai').value;
       const s = document.getElementById('cuti-selesai').value;
       const hari = hitungHariKerja(m, s);
-      document.getElementById('cuti-estimasi-hari').textContent = `${hari} hari`;
+      if (hari > 0) {
+        document.getElementById('cuti-hari').value = hari;
+      }
     }
 
     function submitCuti(e) {
@@ -639,26 +914,21 @@
       const jenis = document.getElementById('cuti-jenis').value;
       const mulai = document.getElementById('cuti-mulai').value;
       const selesai = document.getElementById('cuti-selesai').value;
-      const hari = hitungHariKerja(mulai, selesai);
+      const hari = parseInt(document.getElementById('cuti-hari').value, 10);
 
-      if (hari <= 0) {
-        alert('Rentang tanggal tidak valid atau tidak terdapat hari kerja.');
+      if (selesai < mulai || hari <= 0) {
+        alert('Rentang tanggal atau jumlah hari cuti tidak valid.');
         return;
       }
 
       const pegawai = appData.pegawai.find(p => p.id === pegawaiId);
       if (jenis === 'Cuti Tahunan' && pegawai && hari > pegawai.kuota) {
-        alert(`Sisa kuota cuti tahunan ${pegawai.nama} hanya ${pegawai.kuota} hari.`);
+        alert(`Sisa cuti tahunan (N) ${pegawai.nama} hanya ${pegawai.kuota} hari.`);
         return;
       }
 
-      const urutan = String(appData.cuti.length + 1).padStart(3, '0');
-      const tahun = new Date().getFullYear();
-      const nomorSurat = `${appData.pengaturan.kodeSurat} / ${urutan} / SICUTI / ${tahun}`;
-
       appData.cuti.push({
         id: 'c' + Date.now(),
-        nomorSurat,
         pegawaiId,
         jenis,
         mulai,
@@ -666,8 +936,9 @@
         hari,
         alasan: document.getElementById('cuti-alasan').value,
         alamat: document.getElementById('cuti-alamat').value,
+        telp: document.getElementById('cuti-telp').value,
         status: 'Menunggu',
-        tanggalPengajuan: new Date().toISOString().slice(0, 10)
+        tanggalPengajuan: document.getElementById('cuti-tanggal-surat').value
       });
 
       closeModal('modal-cuti');
@@ -681,7 +952,7 @@
         const pegawai = appData.pegawai.find(p => p.id === cuti.pegawaiId);
         if (pegawai) {
           if (pegawai.kuota < cuti.hari) {
-            alert('Kuota cuti tahunan pegawai tidak mencukupi.');
+            alert('Sisa kuota cuti tahunan pegawai tidak mencukupi.');
             return;
           }
           pegawai.kuota -= cuti.hari;
@@ -705,15 +976,23 @@
         document.getElementById('pegawai-nip').value = p.nip;
         document.getElementById('pegawai-nama').value = p.nama;
         document.getElementById('pegawai-jabatan').value = p.jabatan;
+        document.getElementById('pegawai-masakerja').value = p.masaKerja || '-';
         document.getElementById('pegawai-unit').value = p.unit;
+        document.getElementById('pegawai-telp').value = p.telp || '-';
+        document.getElementById('pegawai-n2').value = p.n2 ?? 12;
+        document.getElementById('pegawai-n1').value = p.n1 ?? 12;
         document.getElementById('pegawai-kuota').value = p.kuota;
       } else {
         document.getElementById('modal-pegawai-title').textContent = 'Tambah Data Pegawai';
         document.getElementById('pegawai-id').value = '';
-        document.getElementById('pegawai-nip').value = '';
+        document.getElementById('pegawai-nip').value = '-';
         document.getElementById('pegawai-nama').value = '';
-        document.getElementById('pegawai-jabatan').value = '';
-        document.getElementById('pegawai-unit').value = '';
+        document.getElementById('pegawai-jabatan').value = '-';
+        document.getElementById('pegawai-masakerja').value = '';
+        document.getElementById('pegawai-unit').value = appData.pengaturan.namaInstansi;
+        document.getElementById('pegawai-telp').value = '';
+        document.getElementById('pegawai-n2').value = 12;
+        document.getElementById('pegawai-n1').value = 12;
         document.getElementById('pegawai-kuota').value = 12;
       }
       openModal('modal-pegawai');
@@ -726,7 +1005,11 @@
         nip: document.getElementById('pegawai-nip').value,
         nama: document.getElementById('pegawai-nama').value,
         jabatan: document.getElementById('pegawai-jabatan').value,
+        masaKerja: document.getElementById('pegawai-masakerja').value,
         unit: document.getElementById('pegawai-unit').value,
+        telp: document.getElementById('pegawai-telp').value,
+        n2: parseInt(document.getElementById('pegawai-n2').value, 10),
+        n1: parseInt(document.getElementById('pegawai-n1').value, 10),
         kuota: parseInt(document.getElementById('pegawai-kuota').value, 10)
       };
 
@@ -748,37 +1031,108 @@
     }
 
     function cetakSurat(cutiId) {
+      currentPreviewCutiId = cutiId;
       const c = appData.cuti.find(x => x.id === cutiId);
-      const p = appData.pegawai.find(x => x.id === c.pegawaiId) || { nama: '-', nip: '-', jabatan: '-', unit: '-' };
+      const p = appData.pegawai.find(x => x.id === c.pegawaiId) || {
+        nama: '-', nip: '-', jabatan: '-', masaKerja: '-', unit: '-', telp: '-', n2: 12, n1: 12, kuota: 12
+      };
       const s = appData.pengaturan;
 
-      document.getElementById('doc-instansi-induk').textContent = s.instansiInduk;
-      document.getElementById('doc-nama-instansi').textContent = s.namaInstansi;
-      document.getElementById('doc-alamat').textContent = s.alamat;
-      document.getElementById('doc-nomor-surat').textContent = `Nomor: ${c.nomorSurat}`;
-      document.getElementById('doc-unit-instansi').textContent = s.namaInstansi;
+      // Header Tanggal Bali (hitam) & Tujuan
+      const tglBali = getTanggalBali(c.tanggalPengajuan);
+      document.getElementById('doc-tanggal-bali').textContent = `${s.kota}, ${tglBali}`;
+      document.getElementById('doc-tujuan-surat').textContent = s.tujuanSurat;
+      document.getElementById('doc-kota-tujuan').textContent = s.kota;
 
+      // I. Data Pegawai
       document.getElementById('doc-pegawai-nama').textContent = p.nama;
       document.getElementById('doc-pegawai-nip').textContent = p.nip;
       document.getElementById('doc-pegawai-jabatan').textContent = p.jabatan;
+      document.getElementById('doc-pegawai-masakerja').textContent = p.masaKerja || '-';
       document.getElementById('doc-pegawai-unit').textContent = p.unit;
-      document.getElementById('doc-cuti-jenis').textContent = c.jenis;
-      document.getElementById('doc-cuti-lama').textContent = `${c.hari} (${c.hari}) hari kerja`;
-      document.getElementById('doc-cuti-periode').textContent = `${formatTanggalID(c.mulai)} s.d. ${formatTanggalID(c.selesai)}`;
-      document.getElementById('doc-cuti-alasan').textContent = c.alasan;
-      document.getElementById('doc-cuti-alamat').textContent = c.alamat;
 
-      document.getElementById('doc-kota').textContent = s.kota;
-      document.getElementById('doc-tanggal-surat').textContent = formatTanggalID(c.tanggalPengajuan);
+      // II. Jenis Cuti
+      const jenisMap = {
+        'Cuti Tahunan': 'chk-cuti-1',
+        'Cuti Besar': 'chk-cuti-2',
+        'Cuti Sakit': 'chk-cuti-3',
+        'Cuti Melahirkan': 'chk-cuti-4',
+        'Cuti Karena Alasan Penting': 'chk-cuti-5',
+        'Cuti Di Luar Tanggungan Negara': 'chk-cuti-6'
+      };
+      Object.values(jenisMap).forEach(elId => document.getElementById(elId).innerHTML = '');
+      if (jenisMap[c.jenis]) {
+        document.getElementById(jenisMap[c.jenis]).innerHTML = '&radic;';
+      }
+
+      // III. Alasan & IV. Lamanya Cuti
+      document.getElementById('doc-cuti-alasan').textContent = c.alasan;
+      document.getElementById('doc-cuti-lama').textContent = `${c.hari} hari`;
+      document.getElementById('doc-cuti-mulai').textContent = formatTanggalID(c.mulai);
+      document.getElementById('doc-cuti-selesai').textContent = formatTanggalID(c.selesai);
+
+      // V. Catatan Cuti
+      document.getElementById('doc-sisa-n2').textContent = p.n2 ?? 12;
+      document.getElementById('doc-sisa-n1').textContent = p.n1 ?? 12;
+      document.getElementById('doc-sisa-n').textContent = p.kuota;
+
+      // VI. Alamat & TTD Pemohon
+      document.getElementById('doc-cuti-alamat').textContent = c.alamat;
+      document.getElementById('doc-cuti-telp').textContent = c.telp || p.telp || '-';
+      document.getElementById('doc-ttd-pemohon-nama').textContent = `(${p.nama})`;
+      document.getElementById('doc-ttd-pemohon-nip').textContent = p.nip;
+
+      // VII. Pertimbangan Atasan Langsung & Kepala Sekolah
+      document.getElementById('chk-status-disetujui').innerHTML = c.status === 'Disetujui' ? '&radic;' : '';
+      document.getElementById('chk-status-perubahan').innerHTML = '';
+      document.getElementById('chk-status-ditangguhkan').innerHTML = '';
+      document.getElementById('chk-status-ditolak').innerHTML = c.status === 'Ditolak' ? '&radic;' : '';
+
+      document.getElementById('doc-status-label').textContent = c.status === 'Ditolak' ? 'Tidak Disetujui' : 'Disetujui';
       document.getElementById('doc-kepala-jabatan').textContent = s.kepalaJabatan;
       document.getElementById('doc-kepala-nama').textContent = s.kepalaNama;
       document.getElementById('doc-kepala-nip').textContent = s.kepalaNip;
 
-      openModal('modal-surat');
+      const modal = document.getElementById('modal-surat');
+      modal.classList.remove('hidden');
+      modal.scrollTop = 0;
+    }
+
+    function downloadWordDoc() {
+      const content = document.getElementById('print-area').innerHTML;
+      const header = `
+        <html xmlns:o='urn:schemas-microsoft-com:office:office'
+              xmlns:w='urn:schemas-microsoft-com:office:word'
+              xmlns='http://www.w3.org/TR/REC-html40'>
+        <head><meta charset='utf-8'><title>Formulir Cuti</title>
+        <style>
+          body { font-family: 'Times New Roman', serif; font-size: 11pt; color: #000000; }
+          table.doc-table { width: 100%; border-collapse: collapse; margin-bottom: 8px; font-size: 10.5pt; }
+          table.doc-table td { border: 1px solid #000000; padding: 4px 6px; vertical-align: top; color: #000000; }
+          .doc-section-title { font-weight: bold; }
+        </style>
+        </head><body>`;
+      const footer = "</body></html>";
+      const sourceHTML = header + content + footer;
+
+      const c = appData.cuti.find(x => x.id === currentPreviewCutiId);
+      const p = c ? appData.pegawai.find(x => x.id === c.pegawaiId) : null;
+      const safeName = p ? p.nama.replace(/[^a-zA-Z0-9.,_-]/g, '_') : 'Pegawai';
+      const fileDate = c ? c.mulai : new Date().toISOString().slice(0, 10);
+
+      const blob = new Blob(['﻿', sourceHTML], { type: 'application/msword' });
+      const url = URL.createObjectURL(blob);
+      const a = document.createElement('a');
+      a.href = url;
+      a.download = `Surat_Cuti_${safeName}_${fileDate}.doc`;
+      document.body.appendChild(a);
+      a.click();
+      document.body.removeChild(a);
+      URL.revokeObjectURL(url);
     }
 
     function resetDemoData() {
-      if (!confirm('Kembalikan seluruh data ke pengaturan & contoh awal?')) return;
+      if (!confirm('Kembalikan seluruh data ke pengaturan & contoh awal SMP Negeri 9 Denpasar?')) return;
       appData = structuredClone(defaultData);
       saveData();
     }
